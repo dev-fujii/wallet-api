@@ -10,8 +10,9 @@ services:
     # Docker が起動したら自動で起動する（docker compose stop で止めたときは起動しない）
     restart: unless-stopped
 
+    # 127.0.0.1 を付けないと、同じネットワークの別の端末からも接続できてしまう
     ports:
-      - "${POSTGRES_PORT}:5432"
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
 
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
